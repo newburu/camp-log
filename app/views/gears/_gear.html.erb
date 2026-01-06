@@ -1,0 +1,22 @@
+<div id="<%= dom_id gear %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">Name:</strong>
+    <%= gear.name %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Brand:</strong>
+    <%= gear.brand %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Weight:</strong>
+    <%= gear.weight %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Memo:</strong>
+    <%= gear.memo %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Image:</strong>
+    <%= link_to gear.image.filename, gear.image, class: "text-gray-700 underline hover:no-underline" if gear.image.attached? %>
+  </div>
+</div>
