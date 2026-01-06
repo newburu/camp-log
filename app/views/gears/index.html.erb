@@ -5,25 +5,31 @@
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
   <% end %>
 
-  <div class="flex justify-between items-center">
-    <h1 class="font-bold text-4xl">Gears</h1>
-    <%= link_to "New gear", new_gear_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="font-bold text-4xl text-camp-brown">Gear List</h1>
+    <%= link_to new_gear_path, class: "rounded-md px-4 py-2 bg-camp-accent hover:bg-orange-700 text-white font-medium shadow-md transition-colors flex items-center" do %>
+      <span class="mr-2">+</span> Add Gear
+    <% end %>
   </div>
 
-  <div id="gears" class="min-w-full divide-y divide-gray-200 space-y-5">
+  <div id="gears" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     <% if @gears.any? %>
       <% @gears.each do |gear| %>
-        <div class="flex flex-col sm:flex-row justify-between items-center pb-5 sm:pb-0">
-          <%= render gear %>
-          <div class="w-full sm:w-auto flex flex-col sm:flex-row space-x-2 space-y-2">
-            <%= link_to "Show", gear, class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-            <%= link_to "Edit", edit_gear_path(gear), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-            <%= button_to "Destroy", gear, method: :delete, class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+        <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow border-l-4 border-camp-accent flex flex-col">
+          <div class="flex-grow">
+            <%= render gear %>
+          </div>
+          <div class="p-3 bg-gray-50 border-t border-gray-100 flex justify-end space-x-2 rounded-b-lg">
+            <%= link_to "Show", gear, class: "text-sm text-camp-green hover:text-camp-accent font-medium px-2 py-1" %>
+            <%= link_to "Edit", edit_gear_path(gear), class: "text-sm text-camp-green hover:text-camp-accent font-medium px-2 py-1" %>
+            <%= button_to "Destroy", gear, method: :delete, class: "text-sm text-red-600 hover:text-red-800 font-medium px-2 py-1 bg-transparent cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
           </div>
         </div>
       <% end %>
     <% else %>
-      <p class="text-center my-10">No gears found.</p>
+      <div class="col-span-full text-center py-20 bg-white rounded-lg shadow-inner">
+        <p class="text-xl text-gray-500">No gears found. Start by adding some equipment!</p>
+      </div>
     <% end %>
   </div>
 </div>

@@ -1,10 +1,9 @@
-<div id="<%= dom_id packing_list %>" class="w-full sm:w-auto my-5 space-y-5">
-  <div>
-    <strong class="block font-medium mb-1">Name:</strong>
+<div id="<%= dom_id packing_list %>">
+  <h3 class="text-xl font-bold text-camp-brown mb-2 border-b-2 border-dashed border-camp-brown/30 pb-1 truncate" title="<%= packing_list.name %>">
     <%= packing_list.name %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Scheduled at:</strong>
-    <%= packing_list.scheduled_at %>
+  </h3>
+  <div class="flex items-center text-camp-green font-medium">
+    <span class="mr-2">📅</span>
+    <%= packing_list.scheduled_at&.to_date&.to_fs(:long) || "No date scheduled" %>
   </div>
 </div>

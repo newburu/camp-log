@@ -19,13 +19,27 @@
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="bg-camp-beige text-camp-green font-sans min-h-screen flex flex-col">
+    <nav class="bg-camp-green text-camp-beige p-4 shadow-md">
+      <div class="container mx-auto flex justify-between items-center">
+        <%= link_to "Camp Log", root_path, class: "text-2xl font-bold tracking-wider hover:text-camp-accent transition-colors" %>
+        <div class="space-x-4">
+          <%= link_to "Gears", gears_path, class: "hover:text-camp-accent transition-colors" %>
+          <%= link_to "Packing Lists", packing_lists_path, class: "hover:text-camp-accent transition-colors" %>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container mx-auto mt-8 px-5 flex-grow">
       <%= yield %>
     </main>
+    
+    <footer class="bg-camp-brown text-camp-beige text-center p-4 mt-8 opacity-90">
+      <p>&copy; <%= Time.current.year %> Camp Log. Enjoy the Outdoors.</p>
+    </footer>
   </body>
 </html>

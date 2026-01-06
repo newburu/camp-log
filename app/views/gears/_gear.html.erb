@@ -1,22 +1,32 @@
-<div id="<%= dom_id gear %>" class="w-full sm:w-auto my-5 space-y-5">
-  <div>
-    <strong class="block font-medium mb-1">Name:</strong>
-    <%= gear.name %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Brand:</strong>
-    <%= gear.brand %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Weight:</strong>
-    <%= gear.weight %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Memo:</strong>
-    <%= gear.memo %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Image:</strong>
-    <%= link_to gear.image.filename, gear.image, class: "text-gray-700 underline hover:no-underline" if gear.image.attached? %>
+<div id="<%= dom_id gear %>" class="flex flex-col h-full">
+  <% if gear.image.attached? %>
+    <div class="h-48 w-full overflow-hidden bg-gray-100 rounded-t-lg">
+      <%= image_tag gear.image, class: "w-full h-full object-cover transition-transform duration-300 hover:scale-105" %>
+    </div>
+  <% else %>
+    <div class="h-48 w-full bg-camp-beige flex items-center justify-center text-camp-green opacity-30 rounded-t-lg">
+       <span class="text-lg font-bold">No Image</span>
+    </div>
+  <% end %>
+
+  <div class="p-4 flex-grow space-y-2">
+    <div class="flex justify-between items-baseline border-b border-gray-100 pb-2">
+       <h3 class="text-xl font-bold text-camp-green truncate" title="<%= gear.name %>"><%= gear.name %></h3>
+       <% if gear.brand.present? %>
+         <span class="bg-camp-green text-camp-beige text-xs px-2 py-1 rounded ml-2 whitespace-nowrap"><%= gear.brand %></span>
+       <% end %>
+    </div>
+
+    <% if gear.weight.present? %>
+    <div class="text-sm text-camp-brown flex items-center">
+       <span class="font-semibold mr-1">Weight:</span> <%= gear.weight %>g
+    </div>
+    <% end %>
+
+    <% if gear.memo.present? %>
+      <div class="text-sm text-gray-600 line-clamp-3 mt-2">
+        <%= gear.memo %>
+      </div>
+    <% end %>
   </div>
 </div>

@@ -7,9 +7,44 @@
 
   <h1 class="font-bold text-4xl">Showing packing list</h1>
 
-  <%= render @packing_list %>
+  <div class="bg-yellow-50 rounded-lg shadow-xl border border-yellow-200 relative overflow-hidden min-h-[500px] flex flex-col max-w-4xl mx-auto">
+    <!-- Clipboard Header -->
+    <div class="bg-camp-brown h-16 flex items-center justify-center shadow-md relative z-10">
+       <div class="bg-stone-300 w-32 h-8 rounded-b-lg absolute -top-2 shadow-inner border-b-4 border-stone-400"></div>
+       <h1 class="text-camp-beige text-xl font-bold tracking-widest uppercase mt-2">Checklist</h1>
+    </div>
+    
+    <div class="p-8 flex-grow" style="background-image: repeating-linear-gradient(transparent, transparent 31px, #e5e7eb 31px, #e5e7eb 32px); background-local: local;">
+      <div class="mb-8 pb-4 relative">
+         <h2 class="text-4xl font-handwriting font-bold text-camp-green relative z-10 bg-yellow-50 inline-block px-2 transform -rotate-1"><%= @packing_list.name %></h2>
+         <p class="text-camp-brown font-medium mt-2 bg-yellow-50 inline-block px-2">
+           📅 Scheduled: <%= @packing_list.scheduled_at&.to_date&.to_fs(:long) || "Unscheduled" %>
+         </p>
+      </div>
 
-  <%= link_to "Edit this packing list", edit_packing_list_path(@packing_list), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= link_to "Back to packing lists", packing_lists_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= button_to "Destroy this packing list", @packing_list, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+      <ul class="space-y-1">
+        <% if @packing_list.gears.any? %>
+          <% @packing_list.gears.each do |gear| %>
+            <li class="flex items-center p-2 hover:bg-yellow-100/80 rounded transition-colors group border-b border-transparent hover:border-camp-brown/10">
+              <div class="h-6 w-6 border-2 border-camp-brown/60 rounded flex items-center justify-center mr-4 bg-white"></div>
+              <span class="text-xl text-gray-800 font-handwriting group-hover:text-camp-brown"><%= gear.name %></span>
+              <span class="ml-auto text-sm text-camp-green font-mono bg-white/50 px-1 rounded"><%= gear.weight %>g</span>
+            </li>
+          <% end %>
+        <% else %>
+           <li class="text-gray-400 italic text-center py-10 text-xl font-handwriting">
+             No items yet... time to pack!
+           </li>
+        <% end %>
+      </ul>
+    </div>
+    
+    <!-- Footer actions -->
+    <div class="p-6 bg-yellow-100/80 border-t border-yellow-200 flex justify-center space-x-4 relative z-10">
+      <%= link_to "Edit List", edit_packing_list_path(@packing_list), class: "px-6 py-2 bg-camp-green hover:bg-green-900 text-white font-bold rounded shadow transition-transform hover:-translate-y-0.5" %>
+      <%= link_to "Back to Lists", packing_lists_path, class: "px-6 py-2 bg-camp-brown hover:bg-brown-900 text-white font-bold rounded shadow transition-transform hover:-translate-y-0.5" %>
+      <%= button_to "Destroy", @packing_list, method: :delete, class: "px-6 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded shadow cursor-pointer transition-transform hover:-translate-y-0.5", data: { turbo_confirm: "Are you sure?" } %>
+    </div>
+  </div>
+</div>
 </div>

@@ -5,25 +5,33 @@
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
   <% end %>
 
-  <div class="flex justify-between items-center">
-    <h1 class="font-bold text-4xl">Packing lists</h1>
-    <%= link_to "New packing list", new_packing_list_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="font-bold text-4xl text-camp-brown">Packing Lists</h1>
+    <%= link_to new_packing_list_path, class: "rounded-md px-4 py-2 bg-camp-accent hover:bg-orange-700 text-white font-medium shadow-md transition-colors flex items-center" do %>
+      <span class="mr-2">+</span> New List
+    <% end %>
   </div>
 
-  <div id="packing_lists" class="min-w-full divide-y divide-gray-200 space-y-5">
+  <div id="packing_lists" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     <% if @packing_lists.any? %>
       <% @packing_lists.each do |packing_list| %>
-        <div class="flex flex-col sm:flex-row justify-between items-center pb-5 sm:pb-0">
-          <%= render packing_list %>
-          <div class="w-full sm:w-auto flex flex-col sm:flex-row space-x-2 space-y-2">
-            <%= link_to "Show", packing_list, class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-            <%= link_to "Edit", edit_packing_list_path(packing_list), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-            <%= button_to "Destroy", packing_list, method: :delete, class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+        <div class="bg-yellow-50 rounded-lg shadow-md hover:shadow-lg transition-transform hover:-translate-y-1 relative border border-yellow-200 flex flex-col">
+           <div class="h-3 bg-camp-brown/80 rounded-t-lg w-full"></div>
+           <div class="p-6 flex-grow">
+             <%= render packing_list %>
+           </div>
+           
+           <div class="px-6 pb-4 pt-2 flex justify-end space-x-3 opacity-80 hover:opacity-100 transition-opacity">
+            <%= link_to "Show", packing_list, class: "text-sm text-camp-green hover:text-camp-accent font-bold" %>
+            <%= link_to "Edit", edit_packing_list_path(packing_list), class: "text-sm text-camp-green hover:text-camp-accent font-bold" %>
+            <%= button_to "Destroy", packing_list, method: :delete, class: "text-sm text-red-600 hover:text-red-800 font-bold bg-transparent cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
           </div>
         </div>
       <% end %>
     <% else %>
-      <p class="text-center my-10">No packing lists found.</p>
+      <div class="col-span-full text-center py-20 bg-white rounded-lg shadow-inner">
+        <p class="text-xl text-gray-500">No packing lists found. Plan your next adventure!</p>
+      </div>
     <% end %>
   </div>
 </div>

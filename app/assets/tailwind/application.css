@@ -1,1 +1,16 @@
 @import "tailwindcss";
+
+@theme {
+  --color-camp-green: #2E4631;
+  --color-camp-brown: #5D4037;
+  --color-camp-beige: #F5F5DC;
+  --color-camp-accent: #D2691E;
+
+  --font-sans: "Inter", "system-ui", "sans-serif";
+}
+
+@layer base {
+  body {
+    @apply bg-camp-beige text-camp-green;
+  }
+}
