@@ -65,6 +65,6 @@ class PackingListsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def packing_list_params
-      params.expect(packing_list: [ :name, :scheduled_at ])
+      params.expect(packing_list: [ :name, :scheduled_at, gear_ids: [] ])
     end
 end
