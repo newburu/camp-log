@@ -1,0 +1,29 @@
+<%- if controller_name != 'sessions' %>
+  <%= link_to "Log in", new_session_path(resource_name) %><br />
+<% end %>
+
+<%- if devise_mapping.registerable? && controller_name != 'registrations' %>
+  <%= link_to "Sign up", new_registration_path(resource_name) %><br />
+<% end %>
+
+<%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
+  <%= link_to "Forgot your password?", new_password_path(resource_name) %><br />
+<% end %>
+
+<%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
+  <%= link_to "Didn't receive confirmation instructions?", new_confirmation_path(resource_name) %><br />
+<% end %>
+
+<%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>
+  <%= link_to "Didn't receive unlock instructions?", new_unlock_path(resource_name) %><br />
+<% end %>
+
+<%- if devise_mapping.omniauthable? %>
+  <div class="mt-4 space-y-2">
+    <%- resource_class.omniauth_providers.each do |provider| %>
+      <% provider_name = provider == :twitter2 ? "X" : OmniAuth::Utils.camelize(provider) %>
+      <% button_class = provider == :google_oauth2 ? "bg-red-600 hover:bg-red-700 text-white" : (provider == :twitter2 ? "bg-black hover:bg-gray-800 text-white" : "bg-blue-600 text-white") %>
+      <%= button_to "Sign in with #{provider_name}", omniauth_authorize_path(resource_name, provider), data: { turbo: false }, class: "w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 #{button_class} transition-colors" %>
+    <% end %>
+  </div>
+<% end %>

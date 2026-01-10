@@ -1,0 +1,63 @@
+ja:
+  devise:
+    confirmations:
+      confirmed: "メールアドレスが確認されました。"
+      send_instructions: "アカウントの確認方法を記載したメールを数分以内に送信します。"
+      send_paranoid_instructions: "あなたのメールアドレスが登録されている場合、アカウントの確認方法を記載したメールを数分以内に送信します。"
+    failure:
+      already_authenticated: "すでにログインしています。"
+      inactive: "アカウントが有効化されていません。"
+      invalid: "%{authentication_keys} もしくはパスワードが不正です。"
+      locked: "アカウントが凍結されています。"
+      last_attempt: "あなたのアカウントが凍結される前に、あと1回の試行が可能です。"
+      not_found_in_database: "%{authentication_keys} もしくはパスワードが不正です。"
+      timeout: "セッションがタイムアウトしました。もう一度ログインしてください。"
+      unauthenticated: "アカウント登録もしくはログインしてください。"
+      unconfirmed: "メールアドレスの本人確認が必要です。"
+    mailer:
+      confirmation_instructions:
+        subject: "アカウントの確認方法"
+      reset_password_instructions:
+        subject: "パスワードの再設定"
+      unlock_instructions:
+        subject: "アカウントの凍結解除"
+      email_changed:
+        subject: "メールアドレスの変更"
+      password_change:
+        subject: "パスワードの変更"
+    omniauth_callbacks:
+      failure: "%{kind} アカウントによる認証に失敗しました。理由: (%{reason})"
+      success: "%{kind} アカウントによる認証に成功しました。"
+    passwords:
+      no_token: "このページにはアクセスできません。パスワード再設定メールのリンクからアクセスしている場合に限り、URLが正しいか確認してください。"
+      send_instructions: "パスワードの再設定方法を記載したメールを数分以内に送信します。"
+      send_paranoid_instructions: "あなたのメールアドレスが登録されている場合、パスワードの再設定リンクを数分以内に送信します。"
+      updated: "パスワードが正しく変更されました。"
+      updated_not_active: "パスワードが正しく変更されました。"
+    registrations:
+      destroyed: "アカウントを削除しました。またのご利用をお待ちしております。"
+      signed_up: "アカウント登録が完了しました。"
+      signed_up_but_inactive: "アカウント登録は完了しましたが、有効化されていないためログインできません。"
+      signed_up_but_locked: "アカウント登録は完了しましたが、凍結されているためログインできません。"
+      signed_up_but_unconfirmed: "確認メールを送信しました。リンクをクリックしてアカウントを有効化してください。"
+      update_needs_confirmation: "アカウント情報を変更しました。変更されたメールアドレスの本人確認のため、確認メールを送信しました。"
+      updated: "アカウント情報を変更しました。"
+      updated_but_not_signed_in: "アカウント情報を変更しました。パスワードが変更されたため、再度ログインしてください。"
+    sessions:
+      signed_in: "ログインしました。"
+      signed_out: "ログアウトしました。"
+      already_signed_out: "すでにログアウトしています。"
+    unlocks:
+      send_instructions: "アカウントの凍結解除方法を記載したメールを数分以内に送信します。"
+      send_paranoid_instructions: "アカウントが存在する場合、凍結解除方法を記載したメールを数分以内に送信します。"
+      unlocked: "アカウントの凍結が解除されました。ログインしてください。"
+  errors:
+    messages:
+      already_confirmed: "は既に登録済みです。ログインしてください。"
+      confirmation_period_expired: "の期限が切れました。%{period} 以内に確認してください。新しいリクエストを行ってください。"
+      expired: "の期限が切れました。新しいリクエストを行ってください。"
+      not_found: "は見つかりませんでした。"
+      not_locked: "は凍結されていません。"
+      not_saved:
+        one: "エラーが発生したため %{resource} は保存されませんでした:"
+        other: "%{count} 件のエラーが発生したため %{resource} は保存されませんでした:"
