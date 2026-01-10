@@ -1,9 +1,10 @@
 class GearsController < ApplicationController
+  before_action :authenticate_user!
   before_action :set_gear, only: %i[ show edit update destroy ]
 
   # GET /gears or /gears.json
   def index
-    @gears = Gear.all
+    @gears = current_user.gears
   end
 
   # GET /gears/1 or /gears/1.json
@@ -12,7 +13,7 @@ class GearsController < ApplicationController
 
   # GET /gears/new
   def new
-    @gear = Gear.new
+    @gear = current_user.gears.build
   end
 
   # GET /gears/1/edit
@@ -21,7 +22,7 @@ class GearsController < ApplicationController
 
   # POST /gears or /gears.json
   def create
-    @gear = Gear.new(gear_params)
+    @gear = current_user.gears.build(gear_params)
 
     respond_to do |format|
       if @gear.save
@@ -60,7 +61,7 @@ class GearsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_gear
-      @gear = Gear.find(params.expect(:id))
+      @gear = current_user.gears.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

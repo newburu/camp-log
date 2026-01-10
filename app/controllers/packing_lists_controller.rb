@@ -1,9 +1,10 @@
 class PackingListsController < ApplicationController
+  before_action :authenticate_user!
   before_action :set_packing_list, only: %i[ show edit update destroy ]
 
   # GET /packing_lists or /packing_lists.json
   def index
-    @packing_lists = PackingList.all
+    @packing_lists = current_user.packing_lists
   end
 
   # GET /packing_lists/1 or /packing_lists/1.json
@@ -12,7 +13,7 @@ class PackingListsController < ApplicationController
 
   # GET /packing_lists/new
   def new
-    @packing_list = PackingList.new
+    @packing_list = current_user.packing_lists.build
   end
 
   # GET /packing_lists/1/edit
@@ -21,7 +22,7 @@ class PackingListsController < ApplicationController
 
   # POST /packing_lists or /packing_lists.json
   def create
-    @packing_list = PackingList.new(packing_list_params)
+    @packing_list = current_user.packing_lists.build(packing_list_params)
 
     respond_to do |format|
       if @packing_list.save
@@ -60,7 +61,7 @@ class PackingListsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_packing_list
-      @packing_list = PackingList.find(params.expect(:id))
+      @packing_list = current_user.packing_lists.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.
