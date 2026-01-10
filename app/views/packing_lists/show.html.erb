@@ -5,20 +5,20 @@
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
   <% end %>
 
-  <h1 class="font-bold text-4xl">Showing packing list</h1>
+  <h1 class="font-bold text-4xl"><%= t('views.packing_lists.show.title') %></h1>
 
   <div class="bg-yellow-50 rounded-lg shadow-xl border border-yellow-200 relative overflow-hidden min-h-[500px] flex flex-col max-w-4xl mx-auto">
     <!-- Clipboard Header -->
     <div class="bg-camp-brown h-16 flex items-center justify-center shadow-md relative z-10">
        <div class="bg-stone-300 w-32 h-8 rounded-b-lg absolute -top-2 shadow-inner border-b-4 border-stone-400"></div>
-       <h1 class="text-camp-beige text-xl font-bold tracking-widest uppercase mt-2">Checklist</h1>
+       <h1 class="text-camp-beige text-xl font-bold tracking-widest uppercase mt-2"><%= t('views.packing_lists.show.checklist') %></h1>
     </div>
     
     <div class="p-8 flex-grow" style="background-image: repeating-linear-gradient(transparent, transparent 31px, #e5e7eb 31px, #e5e7eb 32px); background-local: local;">
       <div class="mb-8 pb-4 relative">
          <h2 class="text-4xl font-handwriting font-bold text-camp-green relative z-10 bg-yellow-50 inline-block px-2 transform -rotate-1"><%= @packing_list.name %></h2>
          <p class="text-camp-brown font-medium mt-2 bg-yellow-50 inline-block px-2">
-           📅 Scheduled: <%= @packing_list.scheduled_at&.to_date&.to_fs(:long) || "Unscheduled" %>
+           📅 <%= t('views.packing_lists.show.scheduled') %> <%= @packing_list.scheduled_at ? l(@packing_list.scheduled_at, format: :long) : t('views.packing_lists.show.unscheduled') %>
          </p>
       </div>
 
@@ -33,7 +33,7 @@
           <% end %>
         <% else %>
            <li class="text-gray-400 italic text-center py-10 text-xl font-handwriting">
-             No items yet... time to pack!
+             <%= t('views.packing_lists.show.no_items') %>
            </li>
         <% end %>
       </ul>
@@ -41,9 +41,9 @@
     
     <!-- Footer actions -->
     <div class="p-6 bg-yellow-100/80 border-t border-yellow-200 flex justify-center space-x-4 relative z-10">
-      <%= link_to "Edit List", edit_packing_list_path(@packing_list), class: "px-6 py-2 bg-camp-green hover:bg-green-900 text-white font-bold rounded shadow transition-transform hover:-translate-y-0.5" %>
-      <%= link_to "Back to Lists", packing_lists_path, class: "px-6 py-2 bg-camp-brown hover:bg-brown-900 text-white font-bold rounded shadow transition-transform hover:-translate-y-0.5" %>
-      <%= button_to "Destroy", @packing_list, method: :delete, class: "px-6 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded shadow cursor-pointer transition-transform hover:-translate-y-0.5", data: { turbo_confirm: "Are you sure?" } %>
+      <%= link_to t('views.packing_lists.show.edit_list'), edit_packing_list_path(@packing_list), class: "px-6 py-2 bg-camp-green hover:bg-green-900 text-white font-bold rounded shadow transition-transform hover:-translate-y-0.5" %>
+      <%= link_to t('views.packing_lists.show.back_to_lists'), packing_lists_path, class: "px-6 py-2 bg-camp-brown hover:bg-brown-900 text-white font-bold rounded shadow transition-transform hover:-translate-y-0.5" %>
+      <%= button_to t('views.common.destroy'), @packing_list, method: :delete, class: "px-6 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded shadow cursor-pointer transition-transform hover:-translate-y-0.5", data: { turbo_confirm: t('views.common.are_you_sure') } %>
     </div>
   </div>
 </div>

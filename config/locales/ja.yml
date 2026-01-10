@@ -1,0 +1,79 @@
+ja:
+  activerecord:
+    models:
+      gear: "ギア"
+      packing_list: "パッキングリスト"
+      packing_item: "パッキングアイテム"
+    attributes:
+      gear:
+        name: "名前"
+        brand: "ブランド"
+        weight: "重量(g)"
+        memo: "メモ"
+        image: "画像"
+      packing_list:
+        name: "リスト名"
+        scheduled_at: "予定日"
+        gear_ids: "ギア選択"
+
+  helpers:
+    submit:
+      create: "%{model}を登録する"
+      update: "%{model}を更新する"
+      submit: "保存する"
+  
+  menu:
+    gears: "ギア一覧"
+    packing_lists: "パッキングリスト"
+    footer_text: "アウトドアを楽しもう"
+
+  flash:
+    create: "%{model}を作成しました。"
+    update: "%{model}を更新しました。"
+    destroy: "%{model}を削除しました。"
+
+  views:
+    common:
+      actions: "操作"
+      edit: "編集"
+      delete: "削除"
+      destroy: "削除"
+      back: "戻る"
+      show: "詳細"
+      new: "新規作成"
+      create: "登録"
+      update: "更新"
+      are_you_sure: "本当によろしいですか？"
+    packing_lists:
+      index:
+        title: "パッキングクリップボード"
+        new_list: "新しいリストを作成"
+      show:
+        title: "パッキングリスト詳細"
+        checklist: "チェックリスト"
+        scheduled: "予定日:"
+        unscheduled: "未定"
+        no_items: "アイテムがまだありません... パッキングしましょう！"
+        edit_list: "リストを編集"
+        back_to_lists: "リスト一覧へ戻る"
+        show_this_list: "リスト詳細"
+      new:
+        title: "パッキングリスト作成"
+      edit:
+        title: "パッキングリスト編集"
+      form:
+        gears: "ギア一覧"
+    gears:
+      index:
+        title: "ギア一覧"
+        new_gear: "新しいギアを登録"
+        no_image: "No Image"
+      show:
+        title: "ギア詳細"
+        edit_gear: "ギアを編集"
+        back_to_gears: "ギア一覧へ戻る"
+        show_this_gear: "ギア詳細"
+      new:
+        title: "ギア登録"
+      edit:
+        title: "ギア編集"

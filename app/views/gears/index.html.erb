@@ -6,9 +6,9 @@
   <% end %>
 
   <div class="flex justify-between items-center mb-8">
-    <h1 class="font-bold text-4xl text-camp-brown">Gear List</h1>
+    <h1 class="font-bold text-4xl text-camp-brown"><%= t('views.gears.index.title') %></h1>
     <%= link_to new_gear_path, class: "rounded-md px-4 py-2 bg-camp-accent hover:bg-orange-700 text-white font-medium shadow-md transition-colors flex items-center" do %>
-      <span class="mr-2">+</span> Add Gear
+      <span class="mr-2">+</span> <%= t('views.gears.index.new_gear') %>
     <% end %>
   </div>
 
@@ -20,9 +20,9 @@
             <%= render gear %>
           </div>
           <div class="p-3 bg-gray-50 border-t border-gray-100 flex justify-end space-x-2 rounded-b-lg">
-            <%= link_to "Show", gear, class: "text-sm text-camp-green hover:text-camp-accent font-medium px-2 py-1" %>
-            <%= link_to "Edit", edit_gear_path(gear), class: "text-sm text-camp-green hover:text-camp-accent font-medium px-2 py-1" %>
-            <%= button_to "Destroy", gear, method: :delete, class: "text-sm text-red-600 hover:text-red-800 font-medium px-2 py-1 bg-transparent cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+            <%= link_to t('views.common.show'), gear, class: "text-sm text-camp-green hover:text-camp-accent font-medium px-2 py-1" %>
+            <%= link_to t('views.common.edit'), edit_gear_path(gear), class: "text-sm text-camp-green hover:text-camp-accent font-medium px-2 py-1" %>
+            <%= button_to t('views.common.destroy'), gear, method: :delete, class: "text-sm text-red-600 hover:text-red-800 font-medium px-2 py-1 bg-transparent cursor-pointer", data: { turbo_confirm: t('views.common.are_you_sure') } %>
           </div>
         </div>
       <% end %>

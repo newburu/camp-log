@@ -6,9 +6,9 @@
   <% end %>
 
   <div class="flex justify-between items-center mb-8">
-    <h1 class="font-bold text-4xl text-camp-brown">Packing Lists</h1>
+    <h1 class="font-bold text-4xl text-camp-brown"><%= t('views.packing_lists.index.title') %></h1>
     <%= link_to new_packing_list_path, class: "rounded-md px-4 py-2 bg-camp-accent hover:bg-orange-700 text-white font-medium shadow-md transition-colors flex items-center" do %>
-      <span class="mr-2">+</span> New List
+      <span class="mr-2">+</span> <%= t('views.packing_lists.index.new_list') %>
     <% end %>
   </div>
 
@@ -22,9 +22,9 @@
            </div>
            
            <div class="px-6 pb-4 pt-2 flex justify-end space-x-3 opacity-80 hover:opacity-100 transition-opacity">
-            <%= link_to "Show", packing_list, class: "text-sm text-camp-green hover:text-camp-accent font-bold" %>
-            <%= link_to "Edit", edit_packing_list_path(packing_list), class: "text-sm text-camp-green hover:text-camp-accent font-bold" %>
-            <%= button_to "Destroy", packing_list, method: :delete, class: "text-sm text-red-600 hover:text-red-800 font-bold bg-transparent cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+            <%= link_to t('views.common.show'), packing_list, class: "text-sm text-camp-green hover:text-camp-accent font-bold" %>
+            <%= link_to t('views.common.edit'), edit_packing_list_path(packing_list), class: "text-sm text-camp-green hover:text-camp-accent font-bold" %>
+            <%= button_to t('views.common.destroy'), packing_list, method: :delete, class: "text-sm text-red-600 hover:text-red-800 font-bold bg-transparent cursor-pointer", data: { turbo_confirm: t('views.common.are_you_sure') } %>
           </div>
         </div>
       <% end %>

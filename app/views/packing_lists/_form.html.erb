@@ -22,7 +22,7 @@
   </div>
 
   <div class="my-5">
-    <label class="block font-bold mb-2">Gears</label>
+    <label class="block font-bold mb-2"><%= t('views.packing_lists.form.gears') %></label>
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 border border-gray-200 rounded-md p-4 bg-white/50">
       <%= form.collection_check_boxes :gear_ids, Gear.all, :id, :name do |b| %>
         <div class="relative flex items-start">

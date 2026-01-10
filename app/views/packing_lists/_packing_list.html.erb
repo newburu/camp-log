@@ -4,6 +4,6 @@
   </h3>
   <div class="flex items-center text-camp-green font-medium">
     <span class="mr-2">📅</span>
-    <%= packing_list.scheduled_at&.to_date&.to_fs(:long) || "No date scheduled" %>
+    <%= packing_list.scheduled_at ? l(packing_list.scheduled_at, format: :long) : t('views.packing_lists.show.unscheduled') %>
   </div>
 </div>

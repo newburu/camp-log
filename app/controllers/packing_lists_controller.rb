@@ -25,7 +25,7 @@ class PackingListsController < ApplicationController
 
     respond_to do |format|
       if @packing_list.save
-        format.html { redirect_to @packing_list, notice: "Packing list was successfully created." }
+        format.html { redirect_to @packing_list, notice: t("flash.create", model: PackingList.model_name.human) }
         format.json { render :show, status: :created, location: @packing_list }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -38,7 +38,7 @@ class PackingListsController < ApplicationController
   def update
     respond_to do |format|
       if @packing_list.update(packing_list_params)
-        format.html { redirect_to @packing_list, notice: "Packing list was successfully updated.", status: :see_other }
+        format.html { redirect_to @packing_list, notice: t("flash.update", model: PackingList.model_name.human), status: :see_other }
         format.json { render :show, status: :ok, location: @packing_list }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -52,7 +52,7 @@ class PackingListsController < ApplicationController
     @packing_list.destroy!
 
     respond_to do |format|
-      format.html { redirect_to packing_lists_path, notice: "Packing list was successfully destroyed.", status: :see_other }
+      format.html { redirect_to packing_lists_path, notice: t("flash.destroy", model: PackingList.model_name.human), status: :see_other }
       format.json { head :no_content }
     end
   end
