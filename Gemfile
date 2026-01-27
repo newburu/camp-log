@@ -72,7 +72,7 @@ end
 
 gem "rails-i18n", "~> 8.1"
 
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 gem "omniauth", "~> 2.1"
 gem "omniauth-google-oauth2", "~> 1.2"
 gem "omniauth-twitter2", "~> 0.1"
